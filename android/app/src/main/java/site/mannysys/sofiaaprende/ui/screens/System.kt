@@ -217,7 +217,7 @@ fun SettingsScreen(onLogout: () -> Unit, onOpenWeb: () -> Unit) {
         SofiaDialog(onDismiss = { showUpdate = false }, title = "Actualización v${updateRel!!.version}", confirmText = "Descargar", onConfirm = {
             SoundFx.play("coin"); Updater.download(ctx, updateRel!!) { ok -> if (ok) updateInfo = "Descarga iniciada" }
         }, dismissText = "Luego") {
-            Text(updateRel!!.notes.ifBlank { "Nueva versión disponible." }, color = Brand.Muted, fontSize = 13.sp, maxLines = 6)
+            Text(updateRel!!.notes.ifBlank { "Nueva versión disponible." }, color = Brand.Muted, fontSize = 13.sp)
         }
     }
 }
